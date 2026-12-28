@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>xOHM · the (3,3) reserve of X Layer</title>
+<meta name="description" content="xOHM is an OHM fork on X Layer. Stake to compound every 8 hours, bond OKB for discounted xOHM. Stakes and bonds live in a contract, not a wallet.">
+<meta property="og:title" content="xOHM · the (3,3) reserve of X Layer"><meta property="og:description" content="Stake. Bond. Compound. The OHM fork on X Layer, held by a contract."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="__SITE__/og.png"><meta name="twitter:image" content="__SITE__/og.png"><link rel="canonical" href="__SITE__/"><meta property="og:url" content="__SITE__/">
+<link rel="icon" href="/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/hl.css">
+<style>
+.hero{position:relative;padding:92px 0 72px;overflow:hidden}
+#curve{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:500 12px var(--mono);color:var(--acc2);border:1px solid var(--ln2);background:rgba(188,255,47,.06);border-radius:99px;padding:6px 12px}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 10px var(--up)}
+h1{font:600 clamp(42px,6.4vw,84px)/.98 var(--sans);letter-spacing:-.045em;margin:22px 0 20px}h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:18px;color:var(--dim);max-width:560px;line-height:1.6;text-wrap:pretty}.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.cta .btn{padding:14px 24px;font-size:15px}
+.term{background:rgba(12,12,12,.85);border:1px solid var(--ln2);border-radius:16px;padding:20px;backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(188,255,47,.04) inset}
+.term .th{display:flex;justify-content:space-between;align-items:center;font:500 11.5px var(--mono);color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.term .big{font:700 52px/1 var(--sans);letter-spacing:-.03em;color:var(--acc2);margin:14px 0 4px;text-shadow:none}
+.kv{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln);font-size:13.5px}.kv span{color:var(--dim)}.kv b{font:500 13.5px var(--mono)}
+.strip{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:rgba(12,12,12,.6)}.strip .wrap{display:grid;grid-template-columns:repeat(5,1fr)}.strip div.c{padding:18px 20px;border-left:1px solid var(--ln)}.strip div.c:first-child{border-left:0}
+.strip .l{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.strip .v{font:700 24px var(--sans);letter-spacing:-.02em;margin-top:6px}
+section.s{padding:96px 0}
+.kicker{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+h2{font:600 clamp(30px,4.2vw,52px)/1.04 var(--sans);letter-spacing:-.035em;margin:12px 0 16px;max-width:820px}h2 em{font-style:normal;color:var(--acc2)}
+.sub{color:var(--dim);font-size:17px;max-width:660px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.step{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:26px;position:relative;overflow:hidden}.step:hover{border-color:var(--ln2)}
+.step .n{font:600 12px var(--mono);color:var(--acc)}.step h3{font:700 24px var(--sans);letter-spacing:-.02em;margin:16px 0 10px}.step p{color:var(--dim);font-size:14.5px;line-height:1.65}
+.step .ic{position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:12px;background:var(--p3);border:1px solid var(--ln2);display:grid;place-items:center;color:var(--acc2);font:700 18px var(--mono)}
+.loop{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:20px}
+.flow{display:grid;gap:10px}.fl{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}.fl .a{font:600 12px var(--mono);color:var(--acc2)}.fl .b{color:var(--dim);font-size:14px}.fl .c{font:600 13px var(--mono);color:var(--up)}
+.btable{width:100%;border-collapse:collapse;margin-top:34px;background:var(--p1);border:1px solid var(--ln);border-radius:14px;overflow:hidden}.btable th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:left;padding:14px 18px;border-bottom:1px solid var(--ln);background:var(--p2)}.btable td{padding:16px 18px;border-bottom:1px solid var(--ln);font:500 14px var(--mono)}.btable tr:last-child td{border-bottom:0}.btable td:first-child{font:700 15px var(--sans)}.up{color:var(--up)}
+.cmp{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;margin-top:40px;border:1px solid var(--ln);border-radius:16px;overflow:hidden}.cmp>div{padding:15px 18px;border-bottom:1px solid var(--ln);font-size:14px}.cmp .h{font:700 15px var(--sans);background:var(--p2)}.cmp .k{color:var(--dim)}.cmp .me{background:rgba(188,255,47,.07);color:var(--ink);font-weight:600}.cmp .h.me{color:var(--acc2)}
+.faq{margin-top:36px;border-top:1px solid var(--ln)}.faq details{border-bottom:1px solid var(--ln)}.faq summary{list-style:none;cursor:pointer;padding:22px 0;font:600 18px var(--sans);display:flex;justify-content:space-between;gap:20px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';font:400 24px var(--mono);color:var(--acc)}.faq details[open] summary:after{content:'−'}.faq p{color:var(--dim);padding:0 0 22px;max-width:860px;line-height:1.7}
+.final{text-align:center;padding:110px 0;position:relative;overflow:hidden}.final h2{margin:14px auto 16px}.final .sub{margin:0 auto}.final .cta{justify-content:center}
+.glow{position:absolute;left:50%;top:50%;width:800px;height:400px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(188,255,47,.16),transparent);pointer-events:none}
+.hero .btn.ghost{background:var(--bg)}.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+.nav2{display:flex;gap:22px;flex:1}.nav2 a{color:var(--dim);font:600 13.5px var(--sans)}.nav2 a:hover{color:var(--ink)}
+@media(max-width:980px){#curve{opacity:.3}.hero{padding-top:56px}.hero .wrap,.loop{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr 1fr}.strip div.c:nth-child(odd){border-left:0}.strip div.c{border-top:1px solid var(--ln)}.three{grid-template-columns:1fr}.cmp{grid-template-columns:1fr 1fr}.cmp .k{grid-column:span 2;background:var(--p1)}.nav2{display:none}.fl{grid-template-columns:90px 1fr}.fl .c{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap hrow">
+  <a class="logo" href="/"><img src="/mark.svg" alt="" width="26" height="26">xOHM</a>
+  <nav class="nav2"><a href="#how">How it works</a><a href="#bonds">Bonds</a><a href="#vault">The vault</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="/docs">Docs</a></nav>
+  <div class="wbox"><span class="net"><i></i>X Layer</span><a class="icb" data-x hidden href="#" target="_blank" rel="noopener" aria-label="xOHM on X">𝕏</a><a class="icb" data-gh hidden href="#" target="_blank" rel="noopener" aria-label="xOHM on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="btn primary" href="/app">Launch app</a></div>
+</div></header>
+
+<section class="hero"><canvas id="curve"></canvas><div class="wrap">
+  <div><span class="eyebrow"><i></i>OHM fork · built on X Layer</span>
+    <h1>The reserve currency<br>of <em>X Layer.</em></h1>
+    <p class="lede">xOHM is an OHM-style <b>(3,3)</b> reserve on X Layer. <b>Stake</b> to compound every 8 hours. <b>Bond</b> OKB to buy xOHM below market and grow the treasury. Every stake sits in <b>XOhmReserve</b>, an open-source contract: no wallet holds your deposit, and the owner cannot touch it.</p>
+    <div class="cta"><a class="btn primary" href="/app#stake">Stake xOHM →</a><a class="btn ghost" href="/app#bond">Bond OKB</a></div></div>
+  <div class="term reveal in"><div class="th"><span><span class="nt">xOHM</span> · staking</span><span id="tEpoch">epoch —</span></div>
+    <div class="big" id="tApy">—</div><div class="th" style="text-transform:none;letter-spacing:0;font-size:12.5px"><span>APY · compounding every 8 hours, while rewards last</span></div>
+    <div style="margin-top:16px"><div class="kv"><span>Next rebase</span><b id="tNext">—</b></div><div class="kv"><span>Index</span><b id="tIdx">—</b></div><div class="kv"><span>Staked in the contract</span><b id="tStk">—</b></div><div class="kv"><span>Reward inventory</span><b id="tFree">—</b></div><div class="kv"><span>OKB bond</span><b class="up" id="tBond">—</b></div></div></div>
+</div></section>
+
+<div class="strip"><div class="wrap">
+  <div class="c"><div class="l">Treasury</div><div class="v" id="sT">—</div></div><div class="c"><div class="l"><span class="nt">xOHM</span> price</div><div class="v" id="sP">—</div></div><div class="c"><div class="l">Total staked</div><div class="v" id="sS">—</div></div><div class="c"><div class="l">Stakers</div><div class="v" id="sN">—</div></div><div class="c"><div class="l">X Layer block</div><div class="v" id="sB">—</div></div>
+</div></div>
+
+<section class="s" id="how"><div class="wrap">
+  <div class="kicker reveal">How it works</div><h2 class="reveal">Three moves. <em>One flywheel.</em></h2><p class="sub reveal">OHM set the model: a treasury filled by bonds, stakers paid in the protocol's own supply, and bonds that route new capital in instead of onto the market. xOHM runs it on X Layer, with the whole game inside one contract.</p>
+  <div class="three">
+    <div class="step reveal"><div class="ic">01</div><div class="n">STAKE</div><h3>Compound every epoch</h3><p>Stake xOHM into XOhmReserve and get shares. Every 8 hours anyone can call <span class="mono">rebase()</span>: the index steps up and every staked balance grows with it. After one epoch you can unstake whenever you like, straight from the contract.</p></div>
+    <div class="step reveal"><div class="ic">02</div><div class="n">BOND</div><h3>Buy xOHM below market</h3><p>Send OKB to <span class="mono">bond()</span> and get xOHM at a discount, vesting linearly over five days. The OKB goes to the treasury in the same transaction. Claim what has vested whenever you like.</p></div>
+    <div class="step reveal"><div class="ic">03</div><div class="n">HOLD</div><h3>Stakes nobody can drain</h3><p>Rewards come only from free inventory: the contract's balance minus every stake and every bond still owed. The owner can set the rate, set bond terms and manage that free inventory. Your stake is out of reach.</p></div>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:20px"><div class="wrap loop">
+  <div><div class="kicker reveal">The (3,3) loop</div><h2 class="reveal">Bonds fill the treasury. <em>Stakers hold.</em></h2><p class="sub reveal">If everyone stakes, everyone compounds. If someone bonds, OKB flows to the treasury and the reward pool keeps paying. Selling is the only move that breaks the loop, and the game pays it least.</p></div>
+  <div class="flow">
+    <div class="fl reveal"><span class="a">BOND</span><span class="b">OKB in, sent to the treasury in the same tx</span><span class="c">+ treasury</span></div>
+    <div class="fl reveal"><span class="a">VEST</span><span class="b">discounted xOHM unlocks over 5 days</span><span class="c" id="lDisc">—</span></div>
+    <div class="fl reveal"><span class="a">STAKE</span><span class="b">xOHM into XOhmReserve, shares out</span><span class="c">8 h hold</span></div>
+    <div class="fl reveal"><span class="a">REBASE</span><span class="b">index steps up, every stake grows</span><span class="c" id="lRate">—</span></div>
+    <div class="fl reveal"><span class="a">GUARD</span><span class="b">rewards capped by free inventory</span><span class="c">always solvent</span></div>
+  </div>
+</div></section>
+
+<section class="s" id="bonds"><div class="wrap">
+  <div class="kicker reveal">Bonds · live</div><h2 class="reveal">Pay in OKB. <em>Get xOHM cheaper.</em></h2><p class="sub reveal">Read straight from XOhmReserve on X Layer. The quote you see is the quote the contract pays, and your wallet sets a minimum payout so it can't move against you.</p>
+  <div class="reveal" style="overflow-x:auto;margin-top:34px;border-radius:14px"><table class="btable" style="margin-top:0;min-width:640px"><thead><tr><th>Market</th><th>Status</th><th>Discount</th><th><span class="nt">xOHM</span> per OKB</th><th>Vest</th><th>Max per bond</th></tr></thead><tbody id="bt"><tr><td colspan="6" style="color:var(--mut)">loading…</td></tr></tbody></table></div>
+  <div class="cta reveal"><a class="btn primary" href="/app#bond">Bond now →</a></div>
+</div></section>
+
+<section class="s" id="vault"><div class="wrap loop">
+  <div><div class="kicker reveal">The vault</div><h2 class="reveal">In a contract. <em>Not a wallet.</em></h2><p class="sub reveal">Most OHM forks hold your stake in a team wallet and track it in a database. xOHM holds it in XOhmReserve, and these are the only numbers that matter, read live from X Layer.</p>
+    <div class="cta reveal"><a class="btn ghost" id="vLink" href="/docs#owner" target="_blank" rel="noopener">View the contract ↗</a><a class="btn ghost" href="/docs#owner">What the owner can do</a></div></div>
+  <div class="term reveal"><div class="th"><span class="nt">XOhmReserve · balance sheet</span><span id="vBlk">block —</span></div>
+    <div style="margin-top:10px"><div class="kv"><span>Contract holds</span><b id="vHeld">—</b></div><div class="kv"><span>Owed to stakers</span><b id="vStk">—</b></div><div class="kv"><span>Owed to bonders</span><b id="vOwed">—</b></div><div class="kv"><span>Free reward inventory</span><b class="up" id="vFree">—</b></div><div class="kv"><span>Covered</span><b class="up" id="vCov">—</b></div></div></div>
+</div></section>
+
+<section class="s" id="compare"><div class="wrap">
+  <div class="kicker reveal">Compare</div><h2 class="reveal">Same game. <em>Better vault.</em></h2><p class="sub reveal">OHM set the template on Ethereum. A wave of forks ran it off a team wallet. xOHM puts it back in a contract, on X Layer.</p>
+  <div class="cmp reveal">
+    <div class="h k"></div><div class="h me">xOHM</div><div class="h">OHM</div><div class="h">Wallet forks</div>
+    <div class="k">Chain</div><div class="me">X Layer</div><div>Ethereum</div><div>anywhere</div>
+    <div class="k">Gas</div><div class="me">OKB, fractions of a cent</div><div>ETH, dollars</div><div>varies</div>
+    <div class="k">Where stakes sit</div><div class="me">XOhmReserve contract</div><div>contract</div><div>team wallet</div>
+    <div class="k">Owner can take stakes</div><div class="me">no, by code</div><div>no</div><div>yes</div>
+    <div class="k">Rebase</div><div class="me">every 8 h, anyone calls</div><div>every 8 h</div><div>server cron</div>
+    <div class="k">Bond asset</div><div class="me">OKB</div><div>DAI · FRAX · LP</div><div>varies</div>
+  </div>
+</div></section>
+
+<section class="s" id="faq" style="padding-top:40px"><div class="wrap">
+  <div class="kicker reveal">FAQ</div><h2 class="reveal">Questions, <em>answered.</em></h2>
+  <div class="faq reveal">
+    <details open><summary>What is xOHM?</summary><p>An OHM fork on X Layer, the EVM chain where gas is paid in OKB. Stake xOHM to compound every 8 hours. Bond OKB to buy xOHM below market. Everything runs in one open-source contract, XOhmReserve.</p></details>
+    <details><summary>What is (3,3)?</summary><p>The game-theory shorthand from OlympusDAO. If two players both stake, both earn (+3, +3). If one sells, the seller gains less and the stayer is hurt. The protocol pays the most to the people who stay staked.</p></details>
+    <details><summary>Where does the APY come from?</summary><p>From the reward inventory held by the contract. Each epoch, rebase() pays staked xOHM × rate into the index. The rate is set in millionths per epoch and is capped at 2%; it launches at 1%, which compounds to 5,393,817% a year for as long as the reward pool lasts. The app shows how many days of rewards are left. If inventory runs short, the reward shrinks to what is there: the contract never pays out what it doesn't hold.</p></details>
+    <details><summary>Can the team take my stake?</summary><p>No. The owner can set the rate (within the cap), set bond terms and withdraw free inventory, which is the balance minus all stakes and all bonds still owed. There is no function that moves your stake, and no pause on unstaking or claiming.</p></details>
+    <details><summary>How do bonds work?</summary><p>Send OKB to bond() with a minimum payout. The contract quotes xOHM per OKB from the owner-set market price plus the discount, sends your OKB to the treasury and books a bond that vests linearly over its term. The quote goes stale after 24 hours, and bonding stops until it is refreshed.</p></details>
+    <details><summary>Where does the bond OKB go?</summary><p>Straight to the treasury wallet <span class="mono" data-tre style="word-break:break-all">set in the contract</span>, in the same transaction as your bond. The operator controls that wallet, and its OKB balance is shown live on the dashboard. The xOHM you are owed stays reserved inside XOhmReserve until you claim it.</p></details>
+    <details><summary>Is there an unstake lock?</summary><p>One epoch. Each stake is held for 8 hours, so nobody can stake seconds before a rebase and leave with the reward. After that, unstake() and unstakeAll() send xOHM straight back to your wallet, and nobody can pause them.</p></details>
+    <details><summary>Which wallet do I need?</summary><p>Any EVM wallet: OKX Wallet, MetaMask, Rabby or Trust Wallet. The app adds X Layer for you (chain ID 196, gas in OKB). Withdraw OKB from OKX on the X Layer network and you are set.</p></details>
+    <details><summary>What are the risks?</summary><p>The xOHM price can fall, and APY is an emission rate paid in xOHM for as long as the reward pool lasts, not a dollar return. The owner can lower the rate or withdraw unspent rewards. Smart contracts can have bugs; XOhmReserve is short, tested and open source so anyone can read it.</p></details>
+  </div>
+</div></section>
+
+<section class="final"><div class="glow"></div><div class="wrap" style="position:relative">
+  <div class="kicker">X Layer · (3,3)</div><h2>Stake. Bond. <em>Compound.</em></h2><p class="sub">The reserve currency of X Layer, held by a contract.</p>
+  <div class="cta"><a class="btn primary" href="/app">Open the app →</a><a class="btn ghost" href="/docs">Read the docs</a></div>
+</div></section>
+
+<footer class="foot"><div class="wrap"><div class="logo"><img src="/mark.svg" alt="" width="22" height="22">xOHM</div><p>The (3,3) reserve of X Layer. Stakes, bonds and rewards live in the XOhmReserve contract; this site only reads the chain. <a href="/app">App</a> · <a href="/docs">Docs</a> <a data-x hidden href="#" target="_blank" rel="noopener">· X</a> <a data-gh hidden href="#" target="_blank" rel="noopener">· GitHub</a></p></div></footer>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const px = (n) => !(n > 0) ? '—' : n >= 1 ? n.toFixed(2) : n >= 0.01 ? n.toFixed(4) : n.toFixed(Math.min(12, 2 - Math.floor(Math.log10(n))));
+  const money = (n) => '$' + (n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n.toFixed(2));
+  const tok = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? Math.round(n).toLocaleString() : n.toFixed(2);
+  const hms = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 3600) + 'h ' + String(Math.floor((s % 3600) / 60)).padStart(2, '0') + 'm ' + String(s % 60).padStart(2, '0') + 's'; };
+  let M = null, C = null, t0 = 0;
+  async function load() {
+    try { M = await (await fetch('/api/metrics')).json(); t0 = Date.now(); } catch (e) { return; }
+    if (!M.live) { $('tApy').textContent = '5,393,817%'; $('tEpoch').textContent = 'at launch'; $('tNext').textContent = 'every 8 hours'; $('tIdx').textContent = '1.000000'; $('tBond').textContent = 'opens at launch'; if (M.block) $('sB').textContent = M.block.toLocaleString(); $('bt').innerHTML = '<tr><td colspan="6" style="color:var(--mut)">Bonds open when XOhmReserve goes live on X Layer.</td></tr>'; return; }
+    { const el = $('tApy'), t = Math.round(M.apy).toLocaleString('en-US') + '%'; el.textContent = t; el.style.fontSize = t.length > 9 ? Math.max(13, Math.round(52 * 9 / t.length * 1.2)) + 'px' : ''; }
+    $('tEpoch').textContent = 'epoch ' + M.epoch; $('tStk').textContent = tok(M.totalStaked) + ' xOHM'; $('tFree').textContent = tok(M.free) + ' xOHM';
+    const b = M.bonds[0]; $('tBond').textContent = b.open ? '−' + (b.discount * 100).toFixed(1) + '% · ' + tok(b.xohmPerOkb) + ' / OKB' : 'closed';
+    $('sT').textContent = M.treasury ? money(M.treasury) : M.treasuryOkb.toFixed(3) + ' OKB'; $('sP').textContent = M.price ? '$' + px(M.price) : '—'; $('sS').textContent = tok(M.totalStaked); $('sN').textContent = M.stakers || 0; $('sB').textContent = M.block.toLocaleString();
+    $('lRate').textContent = '+' + (M.rate * 100).toFixed(2) + '% / epoch'; $('lDisc').textContent = '−' + (b.discount * 100).toFixed(1) + '%';
+    $('bt').innerHTML = `<tr><td>OKB</td><td class="${b.open ? 'up' : ''}">${b.open ? 'open' : 'closed'}</td><td class="up">−${(b.discount * 100).toFixed(1)}%</td><td>${tok(b.xohmPerOkb)}</td><td>${+b.vestDays.toFixed(2)} days</td><td>${tok(b.maxPayout)} xOHM</td></tr>`;
+    const owed = M.totalStaked + M.bondOwed; $('vBlk').textContent = 'block ' + M.block.toLocaleString(); $('vHeld').textContent = tok(M.held) + ' xOHM'; $('vStk').textContent = tok(M.totalStaked) + ' xOHM'; $('vOwed').textContent = tok(M.bondOwed) + ' xOHM'; $('vFree').textContent = tok(M.free) + ' xOHM'; $('vCov').textContent = owed ? (M.held / owed * 100).toFixed(1) + '%' : '100%';
+    if (C && C.explorer) $('vLink').href = C.explorer + '/address/' + M.reserve;
+  }
+  fetch('/api/config').then((r) => r.json()).then((c) => { C = c; if (c.treasury) document.querySelectorAll('[data-tre]').forEach((e) => (e.textContent = c.treasury)); for (const [k, v] of [['x', c.x], ['gh', c.github]]) document.querySelectorAll('[data-' + k + ']').forEach((a) => { if (v) { a.href = v; a.hidden = false; } }); load(); }).catch(load);
+  setInterval(load, 8000);
+  setInterval(() => { if (!M || !M.live) return; let n = M.nextRebaseIn - (Date.now() - t0) / 1000; if (n < 0) n = 0; $('tNext').textContent = n > 0 ? hms(n) : 'due · anyone can call'; $('tIdx').textContent = M.index.toFixed(6); }, 250);
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.12 }); document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  // hero: the compounding curve, printed in characters (3,3) by (3,3)
+  const cv = $('curve'), g = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), CW = 10, CH = 14, TXT = 'STAKE(3,3)BOND(3,3)REBASE(3,3)INDEX+1%XOHM(3,3)OKB', TONES = ['#262626', '#3d3d3d', '#5c5c5c', '#8a8a8a', '#bcff2f'];
+  const chars = [...new Set(TXT)], sheet = document.createElement('canvas'); let W, H, last = 0;
+  const ink = () => { sheet.width = chars.length * CW * dpr; sheet.height = TONES.length * CH * dpr; const s = sheet.getContext('2d'); s.scale(dpr, dpr); s.font = '500 11px "Geist Mono",Consolas,monospace'; s.textAlign = 'center'; s.textBaseline = 'middle'; TONES.forEach((c, y) => { s.fillStyle = c; chars.forEach((ch, x) => s.fillText(ch, x * CW + CW / 2, y * CH + CH / 2)); }); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fit = () => { W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; paint(6); };
+  function paint(t) {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.1)';
+    const L = Math.max(20, (W - 1200) / 2); for (let i = 0; i < 5; i++) { const x = Math.round(L + (W - 2 * L) * i / 4); g.fillRect(x, 0, 1, H); }
+    const cols = Math.ceil(W / CW), rows = Math.ceil(H / CH);
+    for (let x = 0; x < cols; x++) { const u = x / cols, top = rows * (0.98 - Math.pow(u, 2.4) * 0.86) + Math.sin(u * 9 - t * 0.7) * 1.6 + Math.sin(u * 23 + t * 1.1) * 0.8;
+      for (let y = Math.max(0, Math.floor(top)); y < rows; y++) { const d = y - top, n = Math.sin(x * 0.21 + t * 0.5) * Math.cos(y * 0.33 - t * 0.4) + Math.sin((x + y) * 0.13 - t * 0.6);
+        let k = d < 1 ? 4 : n > 1.05 ? 3 : n > 0.45 ? 2 : n > -0.3 ? 1 : n > -1.1 ? 0 : -1; if (k < 0) continue;
+        const c = chars.indexOf(TXT[(x + y * 7 + Math.floor(t * 1.5)) % TXT.length]); g.drawImage(sheet, c * CW * dpr, k * CH * dpr, CW * dpr, CH * dpr, x * CW, y * CH, CW, CH); } }
+  }
+  ink(); fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(() => { ink(); paint(6); });
+  if (!still) (function draw(now) { if (now - last > 60 && scrollY < H) { last = now; paint(6 + now / 1000); } requestAnimationFrame(draw); })(performance.now());
+})();
+</script>
+</body>
+</html>
