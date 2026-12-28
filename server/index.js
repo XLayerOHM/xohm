@@ -13,7 +13,7 @@ const RPCS = process.env.RPC_URL ? [process.env.RPC_URL] : NET.rpc;
 const addr = (v) => (/^0x[0-9a-fA-F]{40}$/.test(v || '') ? v.toLowerCase() : '');
 const RESERVE = addr(process.env.RESERVE_ADDR);
 let XOHM = addr(process.env.XOHM_ADDR); // with a reserve set, the token is read from it
-const SITE = (process.env.SITE_URL || '').replace(/\/+$/, '');
+const SITE = (process.env.SITE_URL || 'https://xlayerohm.xyz').replace(/\/+$/, '');
 
 const config = () => ({ chainId: NET.chainId, chainName: NET.name, rpcUrl: process.env.PUBLIC_RPC_URL || RPCS[0], explorer: NET.explorer, reserve: RESERVE, mint: XOHM, treasury: (M && M.treasuryAddr) || addr(process.env.TREASURY_WALLET || '0x658F23399e228A4769F32eE398AE651128886C18'), x: process.env.X_URL || 'https://x.com/XLayerOHM', github: process.env.GITHUB_URL || 'https://github.com/XLayerOHM/xohm' });
 
