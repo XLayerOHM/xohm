@@ -11,8 +11,8 @@ const NET = process.env.CHAIN === 'testnet'
   : { chainId: 196, name: 'X Layer', rpc: ['https://rpc.xlayer.tech', 'https://xlayerrpc.okx.com'], explorer: 'https://web3.okx.com/explorer/x-layer/evm' };
 const RPCS = process.env.RPC_URL ? [process.env.RPC_URL] : NET.rpc;
 const addr = (v) => (/^0x[0-9a-fA-F]{40}$/.test(v || '') ? v.toLowerCase() : '');
-const RESERVE = addr(process.env.RESERVE_ADDR || '0x6B5e324a0926F72838a94c36DA91eb4C3BB24582');
-let XOHM = addr(process.env.XOHM_ADDR || '0xf2dc99d5f49ad04dc7c9b2750e17ea98534e7777'); // with a reserve set, the token is read from it
+const RESERVE = addr(process.env.RESERVE_ADDR || '');
+let XOHM = addr(process.env.XOHM_ADDR || '0x93382a0ff6c2d7a6371d8ee21e0d5430b613695f'); // with a reserve set, the token is read from it, so the reserve must be deployed for this token
 const SITE = (process.env.SITE_URL || 'https://xlayerohm.xyz').replace(/\/+$/, '');
 
 const config = () => ({ chainId: NET.chainId, chainName: NET.name, rpcUrl: process.env.PUBLIC_RPC_URL || RPCS[0], explorer: NET.explorer, reserve: RESERVE, mint: XOHM, treasury: (M && M.treasuryAddr) || addr(process.env.TREASURY_WALLET || '0x658F23399e228A4769F32eE398AE651128886C18'), x: process.env.X_URL || 'https://x.com/XLayerOHM', github: process.env.GITHUB_URL || 'https://github.com/XLayerOHM/xohm' });
