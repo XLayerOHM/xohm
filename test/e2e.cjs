@@ -18,7 +18,7 @@ setTimeout(() => { console.log('TIMEOUT'); process.exit(1); }, 100000).unref();
   const own = (to, sig, ...a) => cast('send', to, sig, ...a, '--private-key', PK);
   own(T, 'transfer(address,uint256)', R, String(5n * 10n ** 25n)); own(T, 'transfer(address,uint256)', USER, String(1000000n * E18 + 7n));
   own(R, 'setBondTerms(bool,uint256,uint256,uint256,uint256)', 'true', String(10000000n * E18), '1000', '432000', String(20000000n * E18));
-  const srv = spawn(process.execPath, [path.join(__dirname, '../server/index.js')], { env: { ...process.env, PORT, RPC_URL: RPC, RESERVE_ADDR: R }, stdio: 'inherit' });
+  const srv = spawn(process.execPath, [path.join(__dirname, '../server/index.js')], { env: { ...process.env, PORT, RPC_URL: RPC, RESERVE_ADDR: R, XOHM_ADDR: T }, stdio: 'inherit' });
   const b = await pp.launch({ executablePath: process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
   try {
     await wait(800); const p = await b.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.setViewport({ width: 1440, height: 900 });
